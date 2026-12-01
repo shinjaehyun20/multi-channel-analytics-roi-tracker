@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>멀티채널 콘텐츠 성과 리포트</title><style>:root {
+    color-scheme: light;
+    --ink: #152e33;
+    --muted: #475d62;
+    --teal: #00665c;
+    --border: #d7e1df;
+    --paper: #fff;
+    --wash: #f3f7f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--wash);
+    color: var(--ink);
+    font: 16px/1.6 "Work Sans","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible,[tabindex]:focus-visible {
+    outline: 3px solid #c46922;
+    outline-offset: 3px;
+}
+
+.skip {
+    position: absolute;
+    top: -7rem;
+    left: 1rem;
+    background: white;
+    padding: .6rem 1rem;
+    z-index: 2;
+}
+
+.skip:focus {
+    top: 0;
+    color: var(--ink);
+}
+
+.wrap {
+    width: min(1200px,92%);
+    margin-inline: auto;
+}
+
+header {
+    background: #113d3e;
+    color: white;
+    padding: 2.7rem 0 2.1rem;
+    border-bottom: 4px solid #71c7aa;
+}
+
+h1,h2,h3,p,figure,ul,dl,dd {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(1.8rem,4.1vw,3.2rem);
+    letter-spacing: -.055em;
+    line-height: 1.18;
+}
+
+header p {
+    color: #cfe5dc;
+    margin-top: .55rem;
+}
+
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid #486969;
+}
+
+.kpis dt {
+    color: #cfe5dc;
+    font-size: .92rem;
+}
+
+.kpis dd {
+    font-size: clamp(1.4rem,3vw,2.2rem);
+    font-weight: 650;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+nav .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+    padding-block: .5rem;
+}
+
+nav a {
+    padding: .5rem 0;
+    font-size: .93rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: .3rem;
+}
+
+main {
+    padding-block: 1.6rem 3rem;
+}
+
+.charts,.pair {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 1rem;
+}
+
+.chart,section {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: .8rem;
+    padding: clamp(1rem,2.5vw,1.8rem);
+}
+
+.charts:empty {
+    display: none;
+}
+
+.chart ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    display: grid;
+    gap: .55rem;
+}
+
+.chart li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr 4rem;
+    align-items: center;
+    gap: .6rem;
+    font-size: .9rem;
+}
+
+.chart strong {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.track,.track>span {
+    display: block;
+    border-radius: 2px;
+    height: .5rem;
+}
+
+.track {
+    background: #e7eeeb;
+}
+
+.track>span {
+    background: #19806f;
+}
+
+.curve {
+    width: 100%;
+    margin-top: .75rem;
+    display: block;
+}
+
+.curve text {
+    font-size: 11px;
+    fill: var(--muted);
+}
+
+.curve .grid {
+    stroke: var(--border);
+}
+
+.curve .trend {
+    stroke: #a55920;
+    stroke-width: 2.5px;
+}
+
+.curve circle {
+    fill: #a55920;
+    stroke: white;
+    stroke-width: 1.5px;
+}
+
+.readings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    padding-top: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.readings dt, .coverage {
+    color: var(--muted);
+    font-size: .81rem;
+}
+
+.readings dd:first-of-type {
+    font-weight: 650;
+}
+
+section {
+    margin-top: 1.1rem;
+    scroll-margin: 1rem;
+}
+
+h2 {
+    font-size: clamp(1.3rem,2.4vw,1.7rem);
+    letter-spacing: -.04em;
+    line-height: 1.35;
+}
+
+h3,caption {
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+section>p {
+    color: var(--muted);
+    font-size: .94rem;
+    max-width: 90ch;
+    margin-top: .5rem;
+}
+
+.scroll,.empty {
+    margin-top: 1.3rem;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: .9rem;
+    text-align: left;
+}
+
+caption {
+    text-align: left;
+    margin: 0 0 .5rem;
+}
+
+th,td {
+    padding: .6rem .65rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+thead {
+    background: #eaf2ee;
+}
+
+th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    min-width: 3.1em;
+}
+
+td.num {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr:hover {
+    background: #f6f9f7;
+}
+
+.empty p {
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 1.6rem 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+footer h2 {
+    font-size: 1rem;
+    margin-bottom: .3rem;
+    color: var(--ink);
+}
+
+@media(max-width:760px) {
+    .charts,.pair {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .kpis {
+        grid-template-columns: repeat(2,1fr);
+    }
+    header {
+        padding: 1.8rem 0 1.5rem;
+    }
+    nav .wrap {
+        gap: .1rem 1rem;
+    }
+    td {
+        min-width: 4em;
+    }
+    main {
+        padding-top: 1rem;
+    }
+    .wrap {
+        width: 94%;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        font-size: 10pt;
+    }
+    .wrap {
+        width: 100%;
+    }
+    header {
+        background: white;
+        color: var(--ink);
+        padding: 0 0 1rem;
+    }
+    header p,.kpis dt {
+        color: var(--muted);
+    }
+    nav,.skip {
+        display: none;
+    }
+    section,.chart {
+        padding: .5rem 0;
+        border: 0;
+    }
+    .charts,.pair {
+        display: block;
+    }
+    .scroll {
+        overflow: visible;
+    }
+    table {
+        font-size: 8pt;
+    }
+    th,td,td.num {
+        white-space: normal;
+        padding: .25rem;
+        min-width: 0;
+    }
+    tr {
+        break-inside: avoid;
+    }
+    h2,h3,caption {
+        break-after: avoid;
+    }
+}
+</style></head>
+<body><a class="skip" href="#main">본문으로 이동</a><header><div class="wrap"><h1>멀티채널 콘텐츠 성과 리포트</h1>
+<p>최종 관측일 2026-11-30</p><dl class="kpis"><div><dt>콘텐츠</dt><dd>38</dd></div><div><dt>채널</dt><dd>7</dd></div><div><dt>관측 기록</dt><dd>94</dd></div><div><dt>총 반응점수</dt><dd>62,223.94</dd></div></dl></div></header><nav aria-label="리포트 목차"><div class="wrap"><a href="#plan">다음 발행 우선순위</a><a href="#roi">채널 기여도와 시간당 효율</a><a href="#curves">발행 후 반응 곡선</a><a href="#groups">주제와 포맷별 성과</a><a href="#evidence">상위 기여 콘텐츠와 유입검색어</a><a href="#flows">콘텐츠 간 교차 유입</a></div></nav>
+<main class="wrap" id="main"><div class="charts"><article class="chart"><h3>전체 반응점수에서 차지하는 비율</h3><ul><li><span>유튜브</span><span class="track" aria-hidden="true"><span style="width:53.443%"></span></span><strong>53.44%</strong></li><li><span>네이버 블로그</span><span class="track" aria-hidden="true"><span style="width:13.988%"></span></span><strong>13.99%</strong></li><li><span>티스토리</span><span class="track" aria-hidden="true"><span style="width:12.450%"></span></span><strong>12.45%</strong></li><li><span>미디엄</span><span class="track" aria-hidden="true"><span style="width:7.736%"></span></span><strong>7.74%</strong></li><li><span>벨로그</span><span class="track" aria-hidden="true"><span style="width:7.040%"></span></span><strong>7.04%</strong></li><li><span>X</span><span class="track" aria-hidden="true"><span style="width:3.444%"></span></span><strong>3.44%</strong></li><li><span>GitHub</span><span class="track" aria-hidden="true"><span style="width:1.898%"></span></span><strong>1.9%</strong></li></ul></article><article class="chart"><h3>발행 후 시점별 평균 누적 반응점수</h3><svg class="curve" viewBox="0 0 460 155" aria-hidden="true" focusable="false"><line class="grid" x1="65" y1="125" x2="435" y2="125"/><text x="57" y="129" text-anchor="end">0</text><line class="grid" x1="65" y1="72.5" x2="435" y2="72.5"/><text x="57" y="76.5" text-anchor="end">1,000</text><line class="grid" x1="65" y1="20" x2="435" y2="20"/><text x="57" y="24" text-anchor="end">2,000</text><text x="65.00" y="146" text-anchor="middle">1일 후</text><text x="147.22" y="146" text-anchor="middle">7일 후</text><line class="trend" x1="65.00" y1="98.65" x2="147.22" y2="52.75"/><text x="435.00" y="146" text-anchor="middle">28일 후</text><line class="trend" x1="147.22" y1="52.75" x2="435.00" y2="28.30"/><circle cx="65.00" cy="98.65" r="4"/><circle cx="147.22" cy="52.75" r="4"/><circle cx="435.00" cy="28.30" r="4"/></svg><dl class="readings"><div><dt>1일 후</dt><dd>501.95점</dd><dd class="coverage">38/38건 관측</dd></div><div><dt>7일 후</dt><dd>1,376.16점</dd><dd class="coverage">33/34건 관측</dd></div><div><dt>28일 후</dt><dd>1,841.96점</dd><dd class="coverage">23/23건 관측</dd></div></dl></article></div><section id="plan"><h2>다음 발행 우선순위</h2><p>최근 발행일 2026-11-28 기준. 기대 z는 28일마다 가중치가 절반이 되는 평균입니다. 추세 Δz는 최근 28일과 직전 28일의 평균 z 차이이며, 점수는 기대 z에 추세의 절반을 더한 값입니다. 한 구간에 관측이 없으면 기대 z만 사용합니다.</p><div class="scroll" tabindex="0" role="region" aria-label="이번 주 발행 계획"><table><caption>이번 주 발행 계획</caption><thead><tr><th scope="col">순서</th><th scope="col">채널</th><th scope="col">포맷</th><th scope="col">실행 항목</th><th scope="col">점수</th></tr></thead><tbody><tr><td class="num">1</td><td>유튜브</td><td>영상</td><td>‘데이터 품질’ 핵심 과정을 시연하는 영상을 발행하고 7일 뒤 시청시간과 구독 전환을 기록하세요.</td><td class="num">+1.25</td></tr><tr><td class="num">2</td><td>네이버 블로그</td><td>글</td><td>‘SQL 분석’ 활용 과정을 단계별 글로 발행하고 7일 뒤 조회 수와 스크롤 도달률을 기록하세요.</td><td class="num">+1.21</td></tr><tr><td class="num">3</td><td>유튜브</td><td>영상</td><td>‘SQL 분석’ 핵심 과정을 시연하는 영상을 발행하고 7일 뒤 시청시간과 구독 전환을 기록하세요.</td><td class="num">+0.94</td></tr></tbody></table></div><div class="scroll" tabindex="0" role="region" aria-label="주제 × 포맷 우선순위"><table><caption>주제 × 포맷 우선순위</caption><thead><tr><th scope="col">순위</th><th scope="col">주제</th><th scope="col">포맷</th><th scope="col">점수</th><th scope="col">기대 z</th><th scope="col">추세 Δz</th><th scope="col">전체 건수</th><th scope="col">최근 / 직전 건수</th><th scope="col">근거 콘텐츠</th></tr></thead><tbody><tr><td class="num">1</td><td>데이터 품질</td><td>영상</td><td class="num">+1.25</td><td class="num">+1.13</td><td class="num">+0.23</td><td class="num">2</td><td class="num">1 / 1</td><td>SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다 (z +1.21)</td></tr><tr><td class="num">2</td><td>SQL 분석</td><td>글</td><td class="num">+1.21</td><td class="num">+0.40</td><td class="num">+1.61</td><td class="num">6</td><td class="num">2 / 2</td><td>주문 번호 중복이 매출 집계에 미치는 영향 (z +1.11)</td></tr><tr><td class="num">3</td><td>SQL 분석</td><td>영상</td><td class="num">+0.94</td><td class="num">+0.94</td><td class="num">자료 부족</td><td class="num">2</td><td class="num">1 / 0</td><td>SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다 (z +1.21)</td></tr><tr><td class="num">4</td><td>SQL 분석</td><td>코드</td><td class="num">+0.59</td><td class="num">+0.20</td><td class="num">+0.79</td><td class="num">3</td><td class="num">1 / 1</td><td>중복 주문 재현용 데이터와 SQL 쿼리 (z +0.41)</td></tr><tr><td class="num">5</td><td>고객 분석</td><td>글</td><td class="num">+0.47</td><td class="num">+0.40</td><td class="num">+0.13</td><td class="num">5</td><td class="num">2 / 2</td><td>대시보드 전환율의 분모를 다시 정한 과정 (z +1.07)</td></tr><tr><td class="num">6</td><td>데이터 품질</td><td>글</td><td class="num">+0.44</td><td class="num">0.00</td><td class="num">+0.88</td><td class="num">8</td><td class="num">4 / 3</td><td>주문 테이블에 붙인 세 가지 품질 테스트 (z +1.12)</td></tr><tr><td class="num">7</td><td>데이터 품질</td><td>코드</td><td class="num">+0.23</td><td class="num">+0.87</td><td class="num">-1.26</td><td class="num">2</td><td class="num">1 / 1</td><td>주문 테이블 품질 테스트 모음 (z +1.67)</td></tr><tr><td class="num">8</td><td>개발 자동화</td><td>글</td><td class="num">+0.16</td><td class="num">-0.08</td><td class="num">+0.48</td><td class="num">5</td><td class="num">1 / 3</td><td>주문 테이블에 붙인 세 가지 품질 테스트 (z +1.12)</td></tr><tr><td class="num">9</td><td>개발 자동화</td><td>짧은 글</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">자료 부족</td><td class="num">1</td><td class="num">1 / 0</td><td>캐시 적중률을 올린 CI 설정 한 줄 (z 0.00)</td></tr><tr><td class="num">10</td><td>시각화</td><td>영상</td><td class="num">-0.08</td><td class="num">-0.08</td><td class="num">자료 부족</td><td class="num">1</td><td class="num">0 / 1</td><td>주간 대시보드 그리기 — 지표 세 개로 시작하기 (z -0.08)</td></tr></tbody></table></div></section><section id="roi"><h2>채널 기여도와 시간당 효율</h2><p>기여도는 전체 반응점수 중 채널이 차지하는 비율입니다. 투입 시간은 콘텐츠별 수동 입력을 우선하며, 누락 시 글 3시간, 영상 8시간, 짧은 글 0.5시간, 코드 5시간을 적용합니다. 시간당 효율은 반응점수를 총 투입 시간으로 나눈 값입니다.</p><div class="scroll" tabindex="0" role="region" aria-label="시간당 반응 순위"><table><caption>시간당 반응 순위</caption><thead><tr><th scope="col">채널</th><th scope="col">콘텐츠</th><th scope="col">반응점수</th><th scope="col">기여도</th><th scope="col">투입 시간</th><th scope="col">수동 / 추정 건수</th><th scope="col">점/시간</th></tr></thead><tbody><tr><td>유튜브</td><td class="num">6</td><td class="num">33,254.4</td><td class="num">53.44%</td><td class="num">42.5</td><td class="num">5 / 1</td><td class="num">782.46</td></tr><tr><td>네이버 블로그</td><td class="num">5</td><td class="num">8,704.19</td><td class="num">13.99%</td><td class="num">14</td><td class="num">4 / 1</td><td class="num">621.73</td></tr><tr><td>X</td><td class="num">6</td><td class="num">2,143</td><td class="num">3.44%</td><td class="num">3.75</td><td class="num">4 / 2</td><td class="num">571.47</td></tr><tr><td>티스토리</td><td class="num">5</td><td class="num">7,746.69</td><td class="num">12.45%</td><td class="num">19</td><td class="num">4 / 1</td><td class="num">407.72</td></tr><tr><td>벨로그</td><td class="num">5</td><td class="num">4,380.77</td><td class="num">7.04%</td><td class="num">13.5</td><td class="num">4 / 1</td><td class="num">324.5</td></tr><tr><td>미디엄</td><td class="num">5</td><td class="num">4,813.89</td><td class="num">7.74%</td><td class="num">15.5</td><td class="num">3 / 2</td><td class="num">310.57</td></tr><tr><td>GitHub</td><td class="num">6</td><td class="num">1,181</td><td class="num">1.9%</td><td class="num">31</td><td class="num">5 / 1</td><td class="num">38.1</td></tr></tbody></table></div></section><section id="curves"><h2>발행 후 반응 곡선</h2><p>발행일부터 정확히 1·7·28일 뒤에 기록한 누적값을 사용합니다. 괄호는 해당 시점에 실제 관측한 건수와 전체 관측 기준일까지 그 시점에 도달한 건수입니다. —는 관측 누락이며 시점별 표본 구성은 다를 수 있습니다.</p><div class="scroll" tabindex="0" role="region" aria-label="시점별 평균 누적 반응점수 (관측 / 대상 건수)"><table><caption>시점별 평균 누적 반응점수 (관측 / 대상 건수)</caption><thead><tr><th scope="col">채널</th><th scope="col">1일 후</th><th scope="col">7일 후</th><th scope="col">28일 후</th></tr></thead><tbody><tr><td>전체</td><td class="num">501.95 (38/38)</td><td class="num">1,376.16 (33/34)</td><td class="num">1,841.96 (23/23)</td></tr><tr><td>미디엄</td><td class="num">235.51 (5/5)</td><td class="num">809.14 (4/5)</td><td class="num">913.77 (3/3)</td></tr><tr><td>네이버 블로그</td><td class="num">374.02 (5/5)</td><td class="num">1,262.66 (5/5)</td><td class="num">1,751.17 (3/3)</td></tr><tr><td>티스토리</td><td class="num">329.93 (5/5)</td><td class="num">1,101.4 (5/5)</td><td class="num">1,692.53 (3/3)</td></tr><tr><td>벨로그</td><td class="num">253.98 (5/5)</td><td class="num">648.78 (4/4)</td><td class="num">1,176.07 (3/3)</td></tr><tr><td>GitHub</td><td class="num">41.5 (6/6)</td><td class="num">164.2 (5/5)</td><td class="num">257.33 (3/3)</td></tr><tr><td>X</td><td class="num">249.83 (6/6)</td><td class="num">338.2 (5/5)</td><td class="num">369.25 (4/4)</td></tr><tr><td>유튜브</td><td class="num">1,893.13 (6/6)</td><td class="num">5,049.88 (5/5)</td><td class="num">5,878.85 (4/4)</td></tr></tbody></table></div></section><section id="groups"><h2>주제와 포맷별 성과</h2><p>주제별 z는 같은 채널 안에서 표준화한 원본 지표들의 평균입니다. 복수 태그 콘텐츠는 각 주제에 한 번씩 포함됩니다. 포맷별 z는 전체 콘텐츠의 반응점수를 표준화한 뒤 포맷별로 평균을 낸 값입니다.</p><div class="pair"><div class="scroll" tabindex="0" role="region" aria-label="주제별 성과"><table><caption>주제별 성과</caption><thead><tr><th scope="col">주제</th><th scope="col">콘텐츠</th><th scope="col">채널 내 지표 z</th><th scope="col">반응점수</th></tr></thead><tbody><tr><td>데이터 품질</td><td class="num">14</td><td class="num">+0.32</td><td class="num">27,855.18</td></tr><tr><td>SQL 분석</td><td class="num">13</td><td class="num">+0.12</td><td class="num">24,854.65</td></tr><tr><td>고객 분석</td><td class="num">8</td><td class="num">-0.04</td><td class="num">11,501.28</td></tr><tr><td>개발 자동화</td><td class="num">10</td><td class="num">-0.10</td><td class="num">15,004.68</td></tr><tr><td>시각화</td><td class="num">9</td><td class="num">-0.14</td><td class="num">12,751.68</td></tr></tbody></table></div><div class="scroll" tabindex="0" role="region" aria-label="포맷별 성과"><table><caption>포맷별 성과</caption><thead><tr><th scope="col">포맷</th><th scope="col">콘텐츠</th><th scope="col">전체 반응점수 z</th><th scope="col">반응점수</th></tr></thead><tbody><tr><td>영상</td><td class="num">6</td><td class="num">+1.90</td><td class="num">33,254.4</td></tr><tr><td>글</td><td class="num">20</td><td class="num">-0.17</td><td class="num">25,645.54</td></tr><tr><td>짧은 글</td><td class="num">6</td><td class="num">-0.62</td><td class="num">2,143</td></tr><tr><td>코드</td><td class="num">6</td><td class="num">-0.70</td><td class="num">1,181</td></tr></tbody></table></div></div></section><section id="evidence"><h2>상위 기여 콘텐츠와 유입검색어</h2><p>콘텐츠별 최신 관측에서 반응점수가 큰 순서로 최대 10개를 표시합니다. 검색어 순위는 해당 검색어를 보고한 블로그 콘텐츠 수 기준입니다.</p><div class="scroll" tabindex="0" role="region" aria-label="기여도 상위 콘텐츠"><table><caption>기여도 상위 콘텐츠</caption><thead><tr><th scope="col">채널</th><th scope="col">콘텐츠</th><th scope="col">관측일</th><th scope="col">원본 지표</th><th scope="col">평균 z</th><th scope="col">반응점수</th><th scope="col">기여도</th></tr></thead><tbody><tr><td>유튜브</td><td>주문 테이블 품질 테스트가 실패하는 순간 (yt-dq)</td><td>2026-11-13</td><td>조회 6,420회 · 시청시간 688.7시간 · 노출 클릭률 6.4% · 구독 전환 158명</td><td class="num">+0.98</td><td class="num">8,422.4</td><td class="num">13.54%</td></tr><tr><td>유튜브</td><td>SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다 (yt-duplicate)</td><td>2026-11-18</td><td>조회 6,106회 · 시청시간 676.6시간 · 노출 클릭률 7.2% · 구독 전환 173명</td><td class="num">+1.21</td><td class="num">8,292.2</td><td class="num">13.33%</td></tr><tr><td>유튜브</td><td>실행 계획 비교 실습 — JOIN 순서별 소요 시간 (yt-explain)</td><td>2026-10-24</td><td>조회 5,260회 · 시청시간 512.5시간 · 노출 클릭률 5.6% · 구독 전환 94명</td><td class="num">+0.07</td><td class="num">6,244</td><td class="num">10.03%</td></tr><tr><td>유튜브</td><td>주간 대시보드 그리기 — 지표 세 개로 시작하기 (yt-dashboard)</td><td>2026-11-26</td><td>조회 4,890회 · 시청시간 441.8시간 · 노출 클릭률 5.3% · 구독 전환 109명</td><td class="num">-0.08</td><td class="num">5,410.6</td><td class="num">8.7%</td></tr><tr><td>유튜브</td><td>첫 주문 코호트에서 4주 잔존율 계산하기 (yt-cohort)</td><td>2026-11-03</td><td>조회 3,180회 · 시청시간 282.2시간 · 노출 클릭률 4.3% · 구독 전환 52명</td><td class="num">-1.08</td><td class="num">3,438.4</td><td class="num">5.53%</td></tr><tr><td>티스토리</td><td>가입 퍼널의 이탈 구간을 세션으로 나누기 (ts-funnel)</td><td>2026-11-24</td><td>조회 3,040회 · 평균 체류 177초 · 스크롤 도달률 75%</td><td class="num">+0.72</td><td class="num">2,280</td><td class="num">3.66%</td></tr><tr><td>네이버 블로그</td><td>주간 대시보드에 전주 대비를 표시하는 법 (nv-chart)</td><td>2026-11-19</td><td>조회 3,290회 · 평균 체류 126초 · 스크롤 도달률 69%</td><td class="num">+0.14</td><td class="num">2,270.1</td><td class="num">3.65%</td></tr><tr><td>티스토리</td><td>실행 계획으로 느린 JOIN 찾기 (ts-explain)</td><td>2026-10-17</td><td>조회 2,470회 · 평균 체류 186초 · 스크롤 도달률 80%</td><td class="num">+0.66</td><td class="num">1,976</td><td class="num">3.18%</td></tr><tr><td>티스토리</td><td>누적 합계가 두 번 증가하는 날의 윈도 함수 (ts-window)</td><td>2026-11-29</td><td>조회 2,282회 · 평균 체류 206.1초 · 스크롤 도달률 84.5%</td><td class="num">+0.87</td><td class="num">1,928.29</td><td class="num">3.1%</td></tr><tr><td>네이버 블로그</td><td>주문 번호 중복이 매출 집계에 미치는 영향 (nv-dup)</td><td>2026-11-11</td><td>조회 2,416회 · 평균 체류 169.1초 · 스크롤 도달률 78.5%</td><td class="num">+1.11</td><td class="num">1,896.56</td><td class="num">3.05%</td></tr></tbody></table></div><div class="scroll" tabindex="0" role="region" aria-label="블로그 유입검색어 상위 10개"><table><caption>블로그 유입검색어 상위 10개</caption><thead><tr><th scope="col">검색어</th><th scope="col">검색어가 기록된 콘텐츠 수</th></tr></thead><tbody><tr><td>CI 캐시 키</td><td class="num">1</td></tr><tr><td>PR 라벨 워크플로</td><td class="num">1</td></tr><tr><td>SQL NULL 분모</td><td class="num">1</td></tr><tr><td>SQL 포맷 훅</td><td class="num">1</td></tr><tr><td>pre commit SQL</td><td class="num">1</td></tr><tr><td>가입 전환 분석</td><td class="num">1</td></tr><tr><td>결측 시계열 그리기</td><td class="num">1</td></tr><tr><td>구매 코호트 분석</td><td class="num">1</td></tr><tr><td>누적 합계 SQL</td><td class="num">1</td></tr><tr><td>느린 조인</td><td class="num">1</td></tr></tbody></table></div></section><section id="flows"><h2>콘텐츠 간 교차 유입</h2><p>유입 수는 도착 콘텐츠가 기록한 출발 콘텐츠별 누적 횟수입니다. 두 구간의 수치는 각각의 이동을 나타내며 개별 방문자의 연속 이동 여부는 알 수 없습니다. 추정 후보는 공통 태그와 발행 순서로 연결했습니다.</p><div class="scroll" tabindex="0" role="region" aria-label="두 구간의 유입이 기록된 경로"><table><caption>두 구간의 유입이 기록된 경로</caption><thead><tr><th scope="col">공통 주제</th><th scope="col">블로그</th><th scope="col">유튜브</th><th scope="col">GitHub</th><th scope="col">블로그 → 유튜브</th><th scope="col">유튜브 → GitHub</th></tr></thead><tbody><tr><td>개발 자동화</td><td>벨로그 / vg-label</td><td>유튜브 / yt-ci</td><td>GitHub / data-lab/label-checks</td><td class="num">33</td><td class="num">18</td></tr><tr><td>고객 분석</td><td>미디엄 / md-cohort</td><td>유튜브 / yt-cohort</td><td>GitHub / data-lab/cohort-sheet</td><td class="num">82</td><td class="num">91</td></tr><tr><td>시각화</td><td>네이버 블로그 / nv-chart</td><td>유튜브 / yt-dashboard</td><td>GitHub / data-lab/weekly-board</td><td class="num">173</td><td class="num">86</td></tr><tr><td>개발 자동화, 데이터 품질</td><td>벨로그 / vg-test</td><td>유튜브 / yt-dq</td><td>GitHub / data-lab/order-checks</td><td class="num">225</td><td class="num">198</td></tr><tr><td>SQL 분석, 데이터 품질</td><td>네이버 블로그 / nv-dup</td><td>유튜브 / yt-duplicate</td><td>GitHub / data-lab/dedup-orders</td><td class="num">220</td><td class="num">133</td></tr><tr><td>SQL 분석, 데이터 품질</td><td>티스토리 / ts-null</td><td>유튜브 / yt-duplicate</td><td>GitHub / data-lab/dedup-orders</td><td class="num">51</td><td class="num">133</td></tr><tr><td>SQL 분석</td><td>티스토리 / ts-explain</td><td>유튜브 / yt-explain</td><td>GitHub / data-lab/query-plans</td><td class="num">148</td><td class="num">124</td></tr></tbody></table></div><div class="scroll" tabindex="0" role="region" aria-label="기록된 채널 간 유입"><table><caption>기록된 채널 간 유입</caption><thead><tr><th scope="col">출발 콘텐츠</th><th scope="col">도착 콘텐츠</th><th scope="col">공통 주제</th><th scope="col">유입 수</th></tr></thead><tbody><tr><td>첫 주문 코호트에서 4주 잔존율 계산하기 (유튜브 / yt-cohort)</td><td>첫 주문 코호트 집계용 SQL 모음 (GitHub / data-lab/cohort-sheet)</td><td>고객 분석</td><td class="num">91</td></tr><tr><td>SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다 (유튜브 / yt-duplicate)</td><td>중복 주문 재현용 데이터와 SQL 쿼리 (GitHub / data-lab/dedup-orders)</td><td>SQL 분석, 데이터 품질</td><td class="num">133</td></tr><tr><td>PR 라벨 하나로 테스트 범위 줄이기 (유튜브 / yt-ci)</td><td>라벨 기반 검증 워크플로 예제 (GitHub / data-lab/label-checks)</td><td>개발 자동화</td><td class="num">18</td></tr><tr><td>데이터 품질 테스트가 잡아낸 중복 주문 18건 (X / x-dq)</td><td>주문 테이블 품질 테스트 모음 (GitHub / data-lab/order-checks)</td><td>데이터 품질</td><td class="num">39</td></tr><tr><td>주문 테이블 품질 테스트가 실패하는 순간 (유튜브 / yt-dq)</td><td>주문 테이블 품질 테스트 모음 (GitHub / data-lab/order-checks)</td><td>개발 자동화, 데이터 품질</td><td class="num">198</td></tr><tr><td>실행 계획에서 먼저 보는 숫자 두 개 (X / x-join)</td><td>JOIN 실행 계획 비교 예제 (GitHub / data-lab/query-plans)</td><td>SQL 분석</td><td class="num">28</td></tr><tr><td>실행 계획 비교 실습 — JOIN 순서별 소요 시간 (유튜브 / yt-explain)</td><td>JOIN 실행 계획 비교 예제 (GitHub / data-lab/query-plans)</td><td>SQL 분석</td><td class="num">124</td></tr><tr><td>주간 대시보드 그리기 — 지표 세 개로 시작하기 (유튜브 / yt-dashboard)</td><td>주간 비교 대시보드 템플릿 (GitHub / data-lab/weekly-board)</td><td>시각화</td><td class="num">86</td></tr><tr><td>반복 실행하는 CI 작업에서 캐시 키 나누기 (벨로그 / vg-cache)</td><td>캐시 적중률을 올린 CI 설정 한 줄 (X / x-cache)</td><td>개발 자동화</td><td class="num">22</td></tr><tr><td>주문 테이블 품질 테스트가 실패하는 순간 (유튜브 / yt-dq)</td><td>데이터 품질 테스트가 잡아낸 중복 주문 18건 (X / x-dq)</td><td>데이터 품질</td><td class="num">41</td></tr><tr><td>실행 계획으로 느린 JOIN 찾기 (티스토리 / ts-explain)</td><td>실행 계획에서 먼저 보는 숫자 두 개 (X / x-join)</td><td>SQL 분석</td><td class="num">28</td></tr><tr><td>색각 차이가 있어도 읽히는 범례 설계 (미디엄 / md-color)</td><td>좋은 범례는 흑백 복사에서도 살아남는다 (X / x-legend)</td><td>시각화</td><td class="num">17</td></tr><tr><td>첫 구매 후 7일 재방문 표 읽기 (네이버 블로그 / nv-retain)</td><td>7일 재방문율에서 첫날을 세지 않는 이유 (X / x-return)</td><td>고객 분석</td><td class="num">22</td></tr><tr><td>누적 합계가 두 번 증가하는 날의 윈도 함수 (티스토리 / ts-window)</td><td>윈도 함수의 기본 프레임이 만든 이중 합산 (X / x-sum)</td><td>SQL 분석, 데이터 품질</td><td class="num">29</td></tr><tr><td>PR 라벨로 데이터 검증 작업 골라 실행하기 (벨로그 / vg-label)</td><td>PR 라벨 하나로 테스트 범위 줄이기 (유튜브 / yt-ci)</td><td>개발 자동화</td><td class="num">33</td></tr><tr><td>첫 주문을 기준으로 코호트를 나눈 기록 (미디엄 / md-cohort)</td><td>첫 주문 코호트에서 4주 잔존율 계산하기 (유튜브 / yt-cohort)</td><td>고객 분석</td><td class="num">82</td></tr><tr><td>주간 대시보드에 전주 대비를 표시하는 법 (네이버 블로그 / nv-chart)</td><td>주간 대시보드 그리기 — 지표 세 개로 시작하기 (유튜브 / yt-dashboard)</td><td>시각화</td><td class="num">173</td></tr><tr><td>주문 테이블에 붙인 세 가지 품질 테스트 (벨로그 / vg-test)</td><td>주문 테이블 품질 테스트가 실패하는 순간 (유튜브 / yt-dq)</td><td>개발 자동화, 데이터 품질</td><td class="num">225</td></tr><tr><td>주문 번호 중복이 매출 집계에 미치는 영향 (네이버 블로그 / nv-dup)</td><td>SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다 (유튜브 / yt-duplicate)</td><td>SQL 분석, 데이터 품질</td><td class="num">220</td></tr><tr><td>NULL 분모 때문에 바뀐 전환율 (티스토리 / ts-null)</td><td>SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다 (유튜브 / yt-duplicate)</td><td>SQL 분석, 데이터 품질</td><td class="num">51</td></tr><tr><td>실행 계획으로 느린 JOIN 찾기 (티스토리 / ts-explain)</td><td>실행 계획 비교 실습 — JOIN 순서별 소요 시간 (유튜브 / yt-explain)</td><td>SQL 분석</td><td class="num">148</td></tr></tbody></table></div><div class="scroll" tabindex="0" role="region" aria-label="주제·발행 순서로 추정한 경로 후보"><table><caption>주제·발행 순서로 추정한 경로 후보</caption><thead><tr><th scope="col">공통 주제</th><th scope="col">블로그</th><th scope="col">유튜브</th><th scope="col">GitHub</th></tr></thead><tbody><tr><td>고객 분석</td><td>네이버 블로그 / nv-sql</td><td>유튜브 / yt-cohort</td><td>GitHub / data-lab/cohort-sheet</td></tr><tr><td>데이터 품질</td><td>벨로그 / vg-axis</td><td>유튜브 / yt-duplicate</td><td>GitHub / data-lab/dedup-orders</td></tr><tr><td>SQL 분석</td><td>벨로그 / vg-hook</td><td>유튜브 / yt-explain</td><td>GitHub / data-lab/cohort-sheet</td></tr><tr><td>SQL 분석</td><td>벨로그 / vg-hook</td><td>유튜브 / yt-explain</td><td>GitHub / data-lab/query-plans</td></tr></tbody></table></div></section></main>
+<footer><div class="wrap"><h2>반응점수 산식</h2><p>블로그는 조회 수 × 스크롤 도달률, 유튜브는 시청시간(시간) × 12 + 구독 전환 수, X는 좋아요 + 리포스트 + 프로필 클릭, GitHub는 클론 + 스타 + 이슈·PR 반응 수를 사용합니다. 스크롤 도달률은 본문의 75%까지 읽은 조회의 비율이며, 0~1로 환산합니다. 채널 간 비교는 이 환산 기준에 따라 달라집니다.</p></div></footer></body></html>

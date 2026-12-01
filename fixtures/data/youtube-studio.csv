@@ -1,0 +1,16 @@
+channel,video_id,title,published_at,observed_at,tags,hours,referrals,views,watch_hours,ctr_pct,subscribers_gained
+youtube,yt-explain,실행 계획 비교 실습 — JOIN 순서별 소요 시간,2026-09-26,2026-09-27,SQL 분석,7,"{""blog_tistory/ts-explain"":52}",1929,174.9,6.3,33
+youtube,yt-explain,실행 계획 비교 실습 — JOIN 순서별 소요 시간,2026-09-26,2026-10-03,SQL 분석,7,"{""blog_tistory/ts-explain"":105}",3869,350.8,5.9,66
+youtube,yt-explain,실행 계획 비교 실습 — JOIN 순서별 소요 시간,2026-09-26,2026-10-24,SQL 분석,7,"{""blog_tistory/ts-explain"":148}",5260,512.5,5.6,94
+youtube,yt-cohort,첫 주문 코호트에서 4주 잔존율 계산하기,2026-10-06,2026-10-07,고객 분석,6,"{""blog_medium/md-cohort"":20}",754,67.8,3.9,13
+youtube,yt-cohort,첫 주문 코호트에서 4주 잔존율 계산하기,2026-10-06,2026-10-13,고객 분석,6,"{""blog_medium/md-cohort"":59}",2223,199.7,4.2,38
+youtube,yt-cohort,첫 주문 코호트에서 4주 잔존율 계산하기,2026-10-06,2026-11-03,고객 분석,6,"{""blog_medium/md-cohort"":82}",3180,282.2,4.3,52
+youtube,yt-dq,주문 테이블 품질 테스트가 실패하는 순간,2026-10-16,2026-10-17,데이터 품질|개발 자동화,8.5,"{""blog_velog/vg-test"":59}",1654,179.6,6.2,42
+youtube,yt-dq,주문 테이블 품질 테스트가 실패하는 순간,2026-10-16,2026-10-23,데이터 품질|개발 자동화,8.5,"{""blog_velog/vg-test"":166}",4637,503.5,6.3,118
+youtube,yt-dq,주문 테이블 품질 테스트가 실패하는 순간,2026-10-16,2026-11-13,데이터 품질|개발 자동화,8.5,"{""blog_velog/vg-test"":225}",6420,688.7,6.4,158
+youtube,yt-dashboard,주간 대시보드 그리기 — 지표 세 개로 시작하기,2026-10-29,2026-10-30,시각화,,"{""blog_naver/nv-chart"":49}",1362,124.6,5.5,31
+youtube,yt-dashboard,주간 대시보드 그리기 — 지표 세 개로 시작하기,2026-10-29,2026-11-05,시각화,,"{""blog_naver/nv-chart"":131}",3648,333.6,5.4,84
+youtube,yt-dashboard,주간 대시보드 그리기 — 지표 세 개로 시작하기,2026-10-29,2026-11-26,시각화,,"{""blog_naver/nv-chart"":173}",4890,441.8,5.3,109
+youtube,yt-duplicate,SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다,2026-11-11,2026-11-12,데이터 품질|SQL 분석,7.5,"{""blog_naver/nv-dup"":86,""blog_tistory/ts-null"":20}",2379,263.6,7.3,67
+youtube,yt-duplicate,SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다,2026-11-11,2026-11-18,데이터 품질|SQL 분석,7.5,"{""blog_naver/nv-dup"":220,""blog_tistory/ts-null"":51}",6106,676.6,7.2,173
+youtube,yt-ci,PR 라벨 하나로 테스트 범위 줄이기,2026-11-26,2026-11-27,개발 자동화,5.5,"{""blog_velog/vg-label"":33}",1509,117.9,6.2,32
