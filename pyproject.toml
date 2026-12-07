@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-channel-analytics-roi-tracker"
+version = "0.1.0"
+description = "파일 기반 멀티채널 콘텐츠 성과·발행 우선순위 분석"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+roi = "roi.cli:main"
+
+[tool.setuptools]
+packages = ["roi"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+roi = ["dashboard.css"]

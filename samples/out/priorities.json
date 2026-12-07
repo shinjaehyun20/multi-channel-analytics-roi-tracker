@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-28",
+  "ranked": [
+    {
+      "rank": 1,
+      "topic": "데이터 품질",
+      "format": "영상",
+      "score": 1.2503776916772649,
+      "expected_z": 1.1345824605622161,
+      "trend_z": 0.2315904622300976,
+      "sample_count": 2,
+      "recent_count": 1,
+      "previous_count": 1,
+      "recent_mean_z": 1.2143479890720448,
+      "previous_mean_z": 0.9827575268419472,
+      "evidence": {
+        "channel": "youtube",
+        "content_id": "yt-duplicate",
+        "title": "SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다",
+        "published": "2026-11-11",
+        "z_score": 1.2143479890720448,
+        "metrics": {
+          "views": 6106,
+          "subscribers_gained": 173,
+          "watch_hours": 676.6,
+          "ctr_pct": 7.2
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "topic": "SQL 분석",
+      "format": "글",
+      "score": 1.2112704002646797,
+      "expected_z": 0.40388157624487064,
+      "trend_z": 1.614777648039618,
+      "sample_count": 6,
+      "recent_count": 2,
+      "previous_count": 2,
+      "recent_mean_z": 0.9896676344678654,
+      "previous_mean_z": -0.6251100135717526,
+      "evidence": {
+        "channel": "blog_naver",
+        "content_id": "nv-dup",
+        "title": "주문 번호 중복이 매출 집계에 미치는 영향",
+        "published": "2026-11-04",
+        "z_score": 1.1079271419136336,
+        "metrics": {
+          "views": 2416,
+          "avg_dwell_seconds": 169.1,
+          "scroll_pct": 78.5
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "topic": "SQL 분석",
+      "format": "영상",
+      "score": 0.9359312237750433,
+      "expected_z": 0.9359312237750433,
+      "trend_z": null,
+      "sample_count": 2,
+      "recent_count": 1,
+      "previous_count": 0,
+      "recent_mean_z": 1.2143479890720448,
+      "previous_mean_z": null,
+      "evidence": {
+        "channel": "youtube",
+        "content_id": "yt-duplicate",
+        "title": "SQL 중복 제거 전후로 매출을 다시 계산해 봤습니다",
+        "published": "2026-11-11",
+        "z_score": 1.2143479890720448,
+        "metrics": {
+          "views": 6106,
+          "subscribers_gained": 173,
+          "watch_hours": 676.6,
+          "ctr_pct": 7.2
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "topic": "SQL 분석",
+      "format": "코드",
+      "score": 0.5903301334786959,
+      "expected_z": 0.1967089121163845,
+      "trend_z": 0.7872424427246227,
+      "sample_count": 3,
+      "recent_count": 1,
+      "previous_count": 1,
+      "recent_mean_z": 0.4097166956267137,
+      "previous_mean_z": -0.3775257470979091,
+      "evidence": {
+        "channel": "github",
+        "content_id": "data-lab/dedup-orders",
+        "title": "중복 주문 재현용 데이터와 SQL 쿼리",
+        "published": "2026-11-15",
+        "z_score": 0.4097166956267137,
+        "metrics": {
+          "views": 750,
+          "clones": 152,
+          "stars": 54,
+          "issue_reactions": 15,
+          "pr_reactions": 11
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "topic": "고객 분석",
+      "format": "글",
+      "score": 0.46903896849945836,
+      "expected_z": 0.40257833645931546,
+      "trend_z": 0.13292126408028576,
+      "sample_count": 5,
+      "recent_count": 2,
+      "previous_count": 2,
+      "recent_mean_z": 0.5147343464779675,
+      "previous_mean_z": 0.3818130823976817,
+      "evidence": {
+        "channel": "blog_medium",
+        "content_id": "md-denom",
+        "title": "대시보드 전환율의 분모를 다시 정한 과정",
+        "published": "2026-11-06",
+        "z_score": 1.07461239017094,
+        "metrics": {
+          "views": 1368,
+          "avg_dwell_seconds": 182.2,
+          "scroll_pct": 83.9
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "topic": "데이터 품질",
+      "format": "글",
+      "score": 0.4405470646942274,
+      "expected_z": -0.0015042692569509632,
+      "trend_z": 0.8841026679023567,
+      "sample_count": 8,
+      "recent_count": 4,
+      "previous_count": 3,
+      "recent_mean_z": 0.3180987575671036,
+      "previous_mean_z": -0.5660039103352531,
+      "evidence": {
+        "channel": "blog_velog",
+        "content_id": "vg-test",
+        "title": "주문 테이블에 붙인 세 가지 품질 테스트",
+        "published": "2026-10-10",
+        "z_score": 1.1192190423706647,
+        "metrics": {
+          "views": 2160,
+          "avg_dwell_seconds": 166.0,
+          "scroll_pct": 76.0
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "topic": "데이터 품질",
+      "format": "코드",
+      "score": 0.23455698017171145,
+      "expected_z": 0.8663642301669767,
+      "trend_z": -1.2636144999905305,
+      "sample_count": 2,
+      "recent_count": 1,
+      "previous_count": 1,
+      "recent_mean_z": 0.4097166956267137,
+      "previous_mean_z": 1.6733311956172443,
+      "evidence": {
+        "channel": "github",
+        "content_id": "data-lab/order-checks",
+        "title": "주문 테이블 품질 테스트 모음",
+        "published": "2026-10-23",
+        "z_score": 1.6733311956172443,
+        "metrics": {
+          "views": 1240,
+          "clones": 236,
+          "stars": 82,
+          "issue_reactions": 24,
+          "pr_reactions": 16
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "topic": "개발 자동화",
+      "format": "글",
+      "score": 0.16413176953363515,
+      "expected_z": -0.07683424348970022,
+      "trend_z": 0.48193202604667074,
+      "sample_count": 5,
+      "recent_count": 1,
+      "previous_count": 3,
+      "recent_mean_z": 0.3541171659310243,
+      "previous_mean_z": -0.1278148601156464,
+      "evidence": {
+        "channel": "blog_velog",
+        "content_id": "vg-test",
+        "title": "주문 테이블에 붙인 세 가지 품질 테스트",
+        "published": "2026-10-10",
+        "z_score": 1.1192190423706647,
+        "metrics": {
+          "views": 2160,
+          "avg_dwell_seconds": 166.0,
+          "scroll_pct": 76.0
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "topic": "개발 자동화",
+      "format": "짧은 글",
+      "score": -0.004209851602169249,
+      "expected_z": -0.004209851602169249,
+      "trend_z": null,
+      "sample_count": 1,
+      "recent_count": 1,
+      "previous_count": 0,
+      "recent_mean_z": -0.004209851602169249,
+      "previous_mean_z": null,
+      "evidence": {
+        "channel": "x",
+        "content_id": "x-cache",
+        "title": "캐시 적중률을 올린 CI 설정 한 줄",
+        "published": "2026-11-02",
+        "z_score": -0.004209851602169249,
+        "metrics": {
+          "impressions": 17400,
+          "likes": 202,
+          "reposts": 54,
+          "profile_clicks": 94
+        }
+      }
+    },
+    {
+      "rank": 10,
+      "topic": "시각화",
+      "format": "영상",
+      "score": -0.08260738179620852,
+      "expected_z": -0.08260738179620852,
+      "trend_z": null,
+      "sample_count": 1,
+      "recent_count": 0,
+      "previous_count": 1,
+      "recent_mean_z": null,
+      "previous_mean_z": -0.08260738179620852,
+      "evidence": {
+        "channel": "youtube",
+        "content_id": "yt-dashboard",
+        "title": "주간 대시보드 그리기 — 지표 세 개로 시작하기",
+        "published": "2026-10-29",
+        "z_score": -0.08260738179620852,
+        "metrics": {
+          "views": 4890,
+          "subscribers_gained": 109,
+          "watch_hours": 441.8,
+          "ctr_pct": 5.3
+        }
+      }
+    }
+  ],
+  "weekly_plan": [
+    {
+      "rank": 1,
+      "topic": "데이터 품질",
+      "format": "영상",
+      "channel": "youtube",
+      "score": 1.2503776916772649,
+      "action": "‘데이터 품질’ 핵심 과정을 시연하는 영상을 발행하고 7일 뒤 시청시간과 구독 전환을 기록하세요."
+    },
+    {
+      "rank": 2,
+      "topic": "SQL 분석",
+      "format": "글",
+      "channel": "blog_naver",
+      "score": 1.2112704002646797,
+      "action": "‘SQL 분석’ 활용 과정을 단계별 글로 발행하고 7일 뒤 조회 수와 스크롤 도달률을 기록하세요."
+    },
+    {
+      "rank": 3,
+      "topic": "SQL 분석",
+      "format": "영상",
+      "channel": "youtube",
+      "score": 0.9359312237750433,
+      "action": "‘SQL 분석’ 핵심 과정을 시연하는 영상을 발행하고 7일 뒤 시청시간과 구독 전환을 기록하세요."
+    }
+  ]
+}
